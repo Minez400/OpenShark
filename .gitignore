@@ -1,0 +1,16 @@
+/target
+/drivers/
+**/*.rs.bk
+*.exe
+*.dll
+*.msi
+*.pdb
+*.zip
+*.rar
+*.7z
+*.log
+openshark-config.json
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

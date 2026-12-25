@@ -1,0 +1,20 @@
+id = "attack-shark-x68-he"
+vendor = "Attack Shark"
+model = "X68 HE"
+kind = "keyboard"
+driver = "hall-effect-keyboard"
+silhouette = "generic-mouse"
+
+[[usb]]
+vid = 0x3151
+pid = 0x5026
+mode = "wired_usb"
+usage_page_comm = 0xFF00
+usage_page_listener = 0xFF00
+
+[capabilities]
+keyboard_layout = "ansi-65"
+keyboard_layers = 4
+has_hall_effect = true
+has_dpi_indicator = false
+light_modes = ["off", "static", "breathing", "neon", "color_breathing"]

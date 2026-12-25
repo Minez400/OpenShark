@@ -1,0 +1,32 @@
+name: Bug Report
+description: Report a UI, HID communication, or platform issue in OpenShark
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: os
+    attributes:
+      label: Operating System
+      placeholder: "Windows 11 24H2 / Arch Linux (Wayland)"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Peripheral Model & Connection Mode
+      placeholder: "Attack Shark X6 (2.4GHz Wireless / USB Wired)"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and exact steps to reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics Output (optional)
+      description: Paste the output of the Diagnostics modal or `openshark probe`.
+      render: text

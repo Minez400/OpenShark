@@ -1,0 +1,12 @@
+id = "pipewire-usb-audio"
+vendor = "Linux PipeWire"
+model = "Audio & Headsets"
+kind = "headset"
+driver = "pipewire-audio"
+silhouette = "generic-mouse"
+usb = []
+
+[capabilities]
+has_pipewire_audio = true
+has_dpi_indicator = false
+light_modes = []

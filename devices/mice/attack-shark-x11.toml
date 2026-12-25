@@ -1,0 +1,47 @@
+id = "attack-shark-x11"
+vendor = "Attack Shark"
+model = "X11"
+kind = "mouse"
+driver = "beken-hid-v1"
+silhouette = "ergonomic-long"
+top_dpi_layout = "bottom-only"
+
+[[usb]]
+vid = 0x1D57
+pid = 0xFA55
+mode = "wired_usb"
+usage_page_comm = 0x000B
+usage_page_listener = 0x000A
+
+[[usb]]
+vid = 0x1D57
+pid = 0xFA60
+mode = "wireless_24g"
+usage_page_comm = 0x000B
+usage_page_listener = 0x000A
+
+[capabilities]
+dpi_min = 50
+dpi_max = 22000
+dpi_step = 50
+dpi_stages = 6
+polling_rates = [125, 250, 500, 1000]
+onboard_profiles = 5
+lod_mm = [1, 2]
+debounce_min_ms = 4
+debounce_max_ms = 50
+debounce_step_ms = 2
+has_ripple_control = true
+has_angle_snap = true
+has_motion_sync = false
+has_dpi_indicator = true
+light_modes = [
+  "off",
+  "static",
+  "breathing",
+  "neon",
+  "color_breathing",
+  "static_dpi",
+  "breathing_dpi",
+]
+physical_button_slots = [0, 1, 2, 6, 7, 4]

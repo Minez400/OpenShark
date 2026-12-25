@@ -1,0 +1,46 @@
+id = "attack-shark-x3-pro"
+vendor = "Attack Shark"
+model = "X3 Pro"
+kind = "mouse"
+driver = "compx-hid"
+silhouette = "symmetrical-compact"
+top_dpi_layout = "bottom-only"
+
+[[usb]]
+vid = 0x3554
+pid = 0xF50F
+mode = "wired_usb"
+usage_page_comm = 0xFF02
+usage_page_listener = 0xFF02
+
+[[usb]]
+vid = 0x3554
+pid = 0xF50D
+mode = "wireless_24g"
+usage_page_comm = 0xFF02
+usage_page_listener = 0xFF02
+
+[[usb]]
+vid = 0x3554
+pid = 0xF510
+mode = "dongle_8k"
+usage_page_comm = 0xFF02
+usage_page_listener = 0xFF02
+
+[capabilities]
+dpi_min = 50
+dpi_max = 26000
+dpi_step = 50
+dpi_stages = 6
+polling_rates = [125, 250, 500, 1000, 2000, 4000]
+onboard_profiles = 4
+lod_mm = [1, 2]
+debounce_min_ms = 0
+debounce_max_ms = 30
+debounce_step_ms = 1
+has_ripple_control = true
+has_angle_snap = true
+has_motion_sync = true
+has_dpi_indicator = true
+light_modes = []
+physical_button_slots = [0, 1, 2, 6, 7, 4]

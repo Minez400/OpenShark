@@ -1,0 +1,20 @@
+id = "attack-shark-k86"
+vendor = "Attack Shark"
+model = "K86"
+kind = "keyboard"
+driver = "via-keyboard"
+silhouette = "generic-mouse"
+
+[[usb]]
+vid = 0x3151
+pid = 0x4015
+mode = "wired_usb"
+usage_page_comm = 0xFF60
+usage_page_listener = 0xFF60
+
+[capabilities]
+keyboard_layout = "ansi-75"
+keyboard_layers = 4
+has_hall_effect = false
+has_dpi_indicator = false
+light_modes = ["off", "static", "breathing", "neon", "color_breathing"]

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="OpenShark Minimalist Mark">
+  <!-- Clean Room original OpenShark monogram: tall upright-swept shark dorsal fin fused into an open "O" -->
+  <path fill="#0D1016" d="
+    M 196 22
+    C 122 44 62 96 44 156
+    C 31 199 60 234 114 234
+    C 150 234 182 220 204 196
+    L 184 174
+    C 164 192 140 201 115 200
+    C 84 199 68 178 76 150
+    C 87 112 116 84 146 68
+    C 141 102 144 132 154 156
+    L 192 156
+    C 184 138 181 120 180 102
+    L 167 96
+    L 181 89
+    C 182 78 184 68 186 58
+    L 174 52
+    L 188 45
+    C 191 36 193 29 196 22
+    Z
+  "/>
+</svg>

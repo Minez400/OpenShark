@@ -1,0 +1,23 @@
+# OpenShark — Linux udev rules (least-privilege uaccess, no world-writable 0666)
+# Install:
+#   openshark udev-rules | sudo tee /etc/udev/rules.d/99-openshark.rules >/dev/null
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# Attack Shark X11, R1, X8 (Wired USB)
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1d57", ATTRS{idProduct}=="fa55", TAG+="uaccess"
+# Attack Shark X6, X3, X11, R1, X8 (2.4GHz Wireless Dongle)
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1d57", ATTRS{idProduct}=="fa60", TAG+="uaccess"
+# Attack Shark X6, X3 (Wired USB)
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1d57", ATTRS{idProduct}=="fa61", TAG+="uaccess"
+# Attack Shark X8 (High-rate Dongle)
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1d57", ATTRS{idProduct}=="fa65", TAG+="uaccess"
+
+# Attack Shark K86 (Keyboard)
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3151", ATTRS{idProduct}=="4015", TAG+="uaccess"
+# Attack Shark X68 HE (Hall-Effect Keyboard)
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3151", ATTRS{idProduct}=="5026", TAG+="uaccess"
+
+# CompX 4K/8K Wireless Mice (Attack Shark X3 Pro, R2, R3, VXE R1 Pro, Ajazz AJ159 Pro)
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f50d", TAG+="uaccess"
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f50f", TAG+="uaccess"
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f510", TAG+="uaccess"

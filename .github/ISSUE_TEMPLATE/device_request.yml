@@ -1,0 +1,27 @@
+name: Device Support Request
+description: Request support for a new gaming mouse, keyboard, or headset
+title: "[Device]: "
+labels: ["enhancement", "device-support"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Brand & Model
+      placeholder: "Attack Shark X8 Pro / VXE Dragonfly"
+    validations:
+      required: true
+  - type: input
+    id: usb_ids
+    attributes:
+      label: USB VID:PID (Wired & Wireless)
+      placeholder: "0x3554:0xF50F (wired), 0x3554:0xF510 (dongle)"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Hardware Capabilities & Clean Room Notes
+      description: Sensor, max DPI, polling rates, button layout, and `openshark probe` output. Do NOT upload proprietary vendor binaries or decompiled files.
+      render: text
+    validations:
+      required: true

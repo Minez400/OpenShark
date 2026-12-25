@@ -1,0 +1,14 @@
+id = "qmk-via-generic"
+vendor = "QMK / VIA"
+model = "Keyboard"
+kind = "keyboard"
+driver = "via-keyboard"
+silhouette = "generic-mouse"
+usb = []
+
+[capabilities]
+keyboard_layout = "ansi-75"
+keyboard_layers = 4
+has_hall_effect = false
+has_dpi_indicator = false
+light_modes = ["off", "static", "breathing", "neon", "color_breathing"]

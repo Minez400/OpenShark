@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200" role="img" aria-label="OpenShark Wordmark">
+  <defs>
+    <linearGradient id="wm-blue" x1="0%" y1="95%" x2="100%" y2="5%">
+      <stop offset="0%" stop-color="#0052D4"/>
+      <stop offset="52%" stop-color="#00A6FF"/>
+      <stop offset="100%" stop-color="#4CEBFF"/>
+    </linearGradient>
+    <linearGradient id="wm-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0066FF"/>
+      <stop offset="100%" stop-color="#4CEBFF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="200" rx="20" fill="#05070B"/>
+
+  <!-- Upright minimalist OpenShark "O + Fin" monogram -->
+  <g transform="translate(58, 22) scale(0.61)">
+    <path fill="url(#wm-blue)" d="
+      M 196 22
+      C 122 44 62 96 44 156
+      C 31 199 60 234 114 234
+      C 150 234 182 220 204 196
+      L 184 174
+      C 164 192 140 201 115 200
+      C 84 199 68 178 76 150
+      C 87 112 116 84 146 68
+      C 141 102 144 132 154 156
+      L 192 156
+      C 184 138 181 120 180 102
+      L 167 96
+      L 181 89
+      C 182 78 184 68 186 58
+      L 174 52
+      L 188 45
+      C 191 36 193 29 196 22
+      Z
+    "/>
+  </g>
+
+  <!-- Minimalist aggressive slanted wordmark -->
+  <g transform="translate(222, 114) skewX(-9)">
+    <text x="0" y="0" font-family="'Segoe UI', 'Montserrat', 'Arial Black', sans-serif" font-size="72" font-weight="900" letter-spacing="4.5">
+      <tspan fill="#F4F7FB">OPEN</tspan><tspan fill="url(#wm-blue)">SHARK</tspan>
+    </text>
+  </g>
+
+  <!-- Clean geometric sonar/wave pulse underline -->
+  <polyline fill="none" stroke="url(#wm-wave)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+    points="216,142 232,130 248,142 264,130 280,142 296,130 312,142 328,130 344,142"/>
+</svg>
