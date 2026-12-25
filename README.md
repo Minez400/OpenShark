@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/openshark-wordmark.svg" alt="OpenShark — Open Peripheral Studio" width="660" />
+  <img src="assets/openshark-social-preview.png" alt="OpenShark — Native Rust + GPUI Peripheral Studio" width="920" />
 </p>
 
 <p align="center">
