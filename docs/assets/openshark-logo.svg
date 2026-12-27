@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="OpenShark Logo">
+  <defs>
+    <radialGradient id="os-bg" cx="50%" cy="40%" r="68%">
+      <stop offset="0%" stop-color="#131D2E"/>
+      <stop offset="72%" stop-color="#090D14"/>
+      <stop offset="100%" stop-color="#05070B"/>
+    </radialGradient>
+    <linearGradient id="os-rim" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1A263A"/>
+      <stop offset="55%" stop-color="#1F3B63"/>
+      <stop offset="100%" stop-color="#38E8FF" stop-opacity="0.72"/>
+    </linearGradient>
+    <!-- Complementary electric blue gradient (opposite of orange) -->
+    <linearGradient id="os-blue-grad" x1="15%" y1="95%" x2="88%" y2="6%">
+      <stop offset="0%" stop-color="#0052D4"/>
+      <stop offset="52%" stop-color="#00A6FF"/>
+      <stop offset="100%" stop-color="#4CEBFF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Minimalist obsidian squircle app badge -->
+  <rect x="10" y="10" width="236" height="236" rx="54" fill="url(#os-bg)" stroke="url(#os-rim)" stroke-width="3"/>
+
+  <!-- Centered upright OpenShark "O + Fin" monogram -->
+  <g transform="translate(24, 19) scale(0.84)">
+    <path fill="url(#os-blue-grad)" d="
+      M 196 22
+      C 122 44 62 96 44 156
+      C 31 199 60 234 114 234
+      C 150 234 182 220 204 196
+      L 184 174
+      C 164 192 140 201 115 200
+      C 84 199 68 178 76 150
+      C 87 112 116 84 146 68
+      C 141 102 144 132 154 156
+      L 192 156
+      C 184 138 181 120 180 102
+      L 167 96
+      L 181 89
+      C 182 78 184 68 186 58
+      L 174 52
+      L 188 45
+      C 191 36 193 29 196 22
+      Z
+    "/>
+  </g>
+</svg>

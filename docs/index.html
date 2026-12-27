@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenShark — Native Rust + GPUI Peripheral Studio</title>
+  <meta name="description" content="Configurador desktop nativo e driver CLI open-source para Attack Shark e periféricos gamers compatíveis. Funciona nativamente no Linux e no Windows em Rust + GPUI, 100% offline e Clean Room." />
+  <meta name="theme-color" content="#080A0E" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="OpenShark — Native Rust + GPUI Peripheral Studio" />
+  <meta property="og:description" content="Driver nativo e configurador open-source para Linux e Windows em Rust + GPUI. 100% offline, Clean Room e ~55 MB de RAM real." />
+  <meta property="og:image" content="assets/openshark-social-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="assets/openshark-social-preview.png" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/openshark-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== HEADER ==================== -->
+  <header class="header">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand">
+        <img src="assets/openshark-logo.svg" alt="" width="24" height="24" />
+        <span>OPENSHARK</span>
+      </a>
+
+      <nav class="nav" aria-label="Navigation">
+        <a href="#features" data-i18n="nav.features">Recursos</a>
+        <a href="#devices" data-i18n="nav.devices">Dispositivos</a>
+        <a href="#install" data-i18n="nav.install">Instalação</a>
+        <a href="https://github.com/Minez400/OpenShark" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="header-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="pt">PT</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">
+          <span class="dot" aria-hidden="true"></span>
+          <span data-i18n="hero.eyebrow">v0.2.0 · Rust + GPUI · Linux Nativo &amp; Windows · Clean Room</span>
+        </div>
+
+        <h1 data-i18n="hero.title">Estúdio nativo e open-source para seus periféricos.</h1>
+
+        <p class="hero-lead" data-i18n="hero.lead">
+          Configurador desktop e driver CLI para <strong>Attack Shark</strong> e periféricos compatíveis, escrito em <strong>Rust + GPUI</strong>. Funciona <strong>nativamente no Linux</strong> (Wayland/X11, Vulkan, <code>hidraw</code> e PipeWire) e no Windows — 100% offline, rápido e com engenharia Clean Room.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://github.com/Minez400/OpenShark/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="hero.download">Baixar v0.2.0</a>
+          <a href="https://github.com/Minez400/OpenShark" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-i18n="hero.github">Código-fonte</a>
+        </div>
+
+        <!-- Interactive Preview -->
+        <div class="showcase">
+          <div class="showcase-head">
+            <div class="showcase-tabs" role="tablist">
+              <button type="button" class="showcase-tab active" role="tab" aria-selected="true"
+                data-src="screenshots/dpi-x6.png"
+                data-caption-pt="Sensibilidade &amp; DPI — Attack Shark X6"
+                data-caption-en="Sensitivity &amp; DPI — Attack Shark X6"
+                data-tag="Beken HID v1 · 1000 Hz"
+                data-i18n="tab.dpi">DPI &amp; Sensor</button>
+              <button type="button" class="showcase-tab" role="tab" aria-selected="false"
+                data-src="screenshots/mouse-r2-magnesium.png"
+                data-caption-pt="Exoesqueleto em Magnésio CNC — Attack Shark R2"
+                data-caption-en="CNC Magnesium Exoskeleton — Attack Shark R2"
+                data-tag="CompX HID · 42k DPI · 8000 Hz"
+                data-i18n="tab.r2">Magnésio R2</button>
+              <button type="button" class="showcase-tab" role="tab" aria-selected="false"
+                data-src="screenshots/buttons-map.png"
+                data-caption-pt="Mapa interativo de botões com callouts CAD e Easy Aim"
+                data-caption-en="Interactive button map with CAD callouts and Easy Aim"
+                data-tag="HID Keycodes · Macros"
+                data-i18n="tab.buttons">Botões</button>
+              <button type="button" class="showcase-tab" role="tab" aria-selected="false"
+                data-src="screenshots/device-switcher.png"
+                data-caption-pt="Seletor rápido de periféricos (Ctrl+K)"
+                data-caption-en="Quick peripheral switcher (Ctrl+K)"
+                data-tag="Ctrl+K · devices/*.toml"
+                data-i18n="tab.switcher">Seletor</button>
+            </div>
+            <span class="showcase-hint" data-i18n="tab.zoom">Clique para ampliar</span>
+          </div>
+
+          <div class="showcase-frame" id="showcaseFrame" role="button" tabindex="0" aria-label="Zoom screenshot">
+            <img id="showcaseImg" src="screenshots/dpi-x6.png" alt="OpenShark interface" />
+          </div>
+
+          <div class="showcase-foot">
+            <span id="showcaseCaption">Sensibilidade &amp; DPI — Attack Shark X6</span>
+            <span class="mono" id="showcaseTag">Beken HID v1 · 1000 Hz</span>
+          </div>
+        </div>
+
+        <!-- Real Measured Metrics -->
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-val">~55 MB</div>
+            <div class="metric-label" data-i18n="m.ram">RAM real no Linux (PSS; ~29 MB privada)</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">14 / 8.8 MB</div>
+            <div class="metric-label" data-i18n="m.size">Pacote release Linux / Windows</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">Linux + Win</div>
+            <div class="metric-label" data-i18n="m.os">Binário nativo em Rust + GPUI</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">50–42k DPI</div>
+            <div class="metric-label" data-i18n="m.priv">Até 8000 Hz · 100% offline</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURES & NATIVE LINUX ==================== -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <h2 class="section-title" data-i18n="feat.title">Nativo no Linux e no Windows</h2>
+        <p class="section-sub" data-i18n="feat.sub">Um único binário Rust acelerado por GPU, escrito sob especificação Clean Room.</p>
+
+        <div class="linux-banner" data-i18n="feat.linuxBanner">
+          <strong>Primeira classe no Linux:</strong> executa nativamente sobre <strong>Wayland e X11</strong> com renderização GPU Vulkan via <code>gpui-ce</code>, comunica-se direto com <code>/dev/hidraw*</code> usando regras <code>udev</code> com menor privilégio (<code>uaccess</code>, sem root) e integra-se ao <strong>PipeWire</strong> para áudio — sem depender de Wine ou VM.
+        </div>
+
+        <div class="split">
+          <div class="item">
+            <h3 data-i18n="feat.f1t">Sensibilidade &amp; Sensor</h3>
+            <p data-i18n="feat.f1d">Até 6 estágios de DPI (50–42.000 DPI) com edição inline, presets FPS (400/800/1600/3200), cores LED por estágio, polling de 125 a 8000 Hz, LOD, Debounce, Ripple Control, Angle Snap e Motion Sync.</p>
+          </div>
+          <div class="item">
+            <h3 data-i18n="feat.f2t">Botões &amp; Macro Studio v2</h3>
+            <p data-i18n="feat.f2d">Mapeamento interativo com callouts estilo CAD, trava de segurança no clique esquerdo, Easy Aim, captura ao vivo de atalhos HID e gravação real <code>KeyDown</code>/<code>KeyUp</code> com barras de duração, JSON I/O e upload à flash.</p>
+          </div>
+          <div class="item">
+            <h3 data-i18n="feat.f3t">RGB em GPU, Bateria &amp; Energia</h3>
+            <p data-i18n="feat.f3d">Prévia de iluminação acelerada por GPU a 30 fps, paleta 6×2 com cópia HEX, medidor dinâmico de bateria na barra superior e temporizadores de LED ocioso e sono profundo.</p>
+          </div>
+          <div class="item">
+            <h3 data-i18n="feat.f4t">Silhuetas Vetoriais &amp; Catálogo TOML</h3>
+            <p data-i18n="feat.f4d">43 ícones SVG monocromáticos e silhuetas procedurais fiéis ao chassi real (recortes em magnésio CNC no R2/R3, curvas no R1/X11), com suporte extensível via <code>devices/*.toml</code> sem recompilar.</p>
+          </div>
+          <div class="item">
+            <h3 data-i18n="feat.f5t">Produtividade &amp; Diagnóstico HID</h3>
+            <p data-i18n="feat.f5d">Perfis isolados por dispositivo (<code>M1–M5</code>), Undo/Redo (<code>Ctrl+Z</code>/<code>Ctrl+Y</code>), seletor rápido (<code>Ctrl+K</code>), interface bilíngue PT-BR/EN e modal integrado de Diagnóstico HID.</p>
+          </div>
+          <div class="item">
+            <h3 data-i18n="feat.f6t">CLI Completa &amp; Engenharia Clean Room</h3>
+            <p data-i18n="feat.f6d">Subcomandos CLI com saída humana ou JSON para scripts e dotfiles, zero telemetria, 100% offline e construído exclusivamente a partir de especificações neutras de protocolo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DEVICES ==================== -->
+    <section class="section" id="devices">
+      <div class="wrap">
+        <h2 class="section-title" data-i18n="dev.title">Hardware suportado</h2>
+        <p class="section-sub" data-i18n="dev.sub">Protocolos documentados de forma independente em <code>docs/protocols/</code>.</p>
+
+        <div class="inline-tabs" role="group" aria-label="Device filter">
+          <button type="button" class="inline-tab active" data-filter="all" data-i18n="dev.all">Todos</button>
+          <button type="button" class="inline-tab" data-filter="mouse" data-i18n="dev.mice">Mouses</button>
+          <button type="button" class="inline-tab" data-filter="keyboard" data-i18n="dev.kb">Teclados</button>
+          <button type="button" class="inline-tab" data-filter="audio" data-i18n="dev.audio">Áudio</button>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="dev.th1">Dispositivo</th>
+                <th data-i18n="dev.th2">Protocolo</th>
+                <th data-i18n="dev.th3">Especificação</th>
+                <th data-i18n="dev.th4">Status</th>
+              </tr>
+            </thead>
+            <tbody id="deviceRows">
+              <tr data-category="mouse">
+                <td class="dev-name">Attack Shark X6</td>
+                <td><a href="https://github.com/Minez400/OpenShark/blob/main/docs/protocols/beken-hid-v1.md" target="_blank" rel="noopener noreferrer">Beken HID v1</a></td>
+                <td>26k DPI · 1000 Hz</td>
+                <td><span class="status-ok" data-i18n="dev.s1">Verificado (USB + 2.4G)</span></td>
+              </tr>
+              <tr data-category="mouse">
+                <td class="dev-name">Attack Shark X3 / X8 / X11 / R1</td>
+                <td><a href="https://github.com/Minez400/OpenShark/blob/main/docs/protocols/beken-hid-v1.md" target="_blank" rel="noopener noreferrer">Beken HID v1</a></td>
+                <td>18k–26k DPI · 1000 Hz</td>
+                <td><span class="status-impl" data-i18n="dev.s2">Driver implementado</span></td>
+              </tr>
+              <tr data-category="mouse">
+                <td class="dev-name">Attack Shark R2 / R3 / X3 Pro</td>
+                <td><a href="https://github.com/Minez400/OpenShark/blob/main/docs/protocols/compx-hid.md" target="_blank" rel="noopener noreferrer">CompX HID</a></td>
+                <td>26k–42k DPI · 4k–8k Hz</td>
+                <td><span class="status-impl" data-i18n="dev.s2">Driver implementado</span></td>
+              </tr>
+              <tr data-category="mouse">
+                <td class="dev-name">Ajazz AJ159 Pro / VXE R1 Pro</td>
+                <td><a href="https://github.com/Minez400/OpenShark/blob/main/docs/protocols/compx-hid.md" target="_blank" rel="noopener noreferrer">CompX HID</a></td>
+                <td>26k DPI · 4k–8k Hz</td>
+                <td><span class="status-impl" data-i18n="dev.s2">Driver implementado</span></td>
+              </tr>
+              <tr data-category="keyboard">
+                <td class="dev-name">QMK / VIA (K86, Generic)</td>
+                <td><a href="https://github.com/Minez400/OpenShark/blob/main/docs/protocols/via-raw-hid.md" target="_blank" rel="noopener noreferrer">VIA Raw HID</a></td>
+                <td>65% / 75% · 4 Layers</td>
+                <td><span class="status-impl" data-i18n="dev.s2">Driver implementado</span></td>
+              </tr>
+              <tr data-category="keyboard">
+                <td class="dev-name">Attack Shark X68 HE</td>
+                <td>Hall-Effect</td>
+                <td>65% · Rapid Trigger</td>
+                <td><span class="status-prev" data-i18n="dev.s3">Prévia UI</span></td>
+              </tr>
+              <tr data-category="audio">
+                <td class="dev-name" data-i18n="dev.audioName">Headsets &amp; Áudio</td>
+                <td>PipeWire / Windows</td>
+                <td>Sinks &amp; Microphones</td>
+                <td><span class="status-impl" data-i18n="dev.s4">Nativo Linux / Win</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="note" data-i18n="dev.note">
+          Você pode adicionar descritores <code>.toml</code> na pasta <code>devices/</code> do usuário sem recompilar.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== INSTALL & CLI ==================== -->
+    <section class="section" id="install">
+      <div class="wrap">
+        <h2 class="section-title" data-i18n="inst.title">Instalação &amp; CLI</h2>
+        <p class="section-sub" data-i18n="inst.sub">Baixe o binário pronto nas GitHub Releases ou compile com Rust 1.85+ (Edition 2024).</p>
+
+        <div class="inline-tabs" role="tablist">
+          <button type="button" class="inline-tab active" data-tab="linux">Linux</button>
+          <button type="button" class="inline-tab" data-tab="windows">Windows</button>
+          <button type="button" class="inline-tab" data-tab="cli">CLI</button>
+        </div>
+
+        <!-- Linux -->
+        <div class="tab-panel active" id="panel-linux">
+          <div class="code-block">
+            <div class="code-top">
+              <span data-i18n="inst.udev">Permissões USB sem root (udev uaccess)</span>
+              <button type="button" class="copy-btn" data-copy="sudo install -Dm644 udev/99-openshark.rules /etc/udev/rules.d/99-openshark.rules && sudo udevadm control --reload-rules && sudo udevadm trigger">Copiar</button>
+            </div>
+            <pre><code>sudo install -Dm644 udev/99-openshark.rules /etc/udev/rules.d/99-openshark.rules
+sudo udevadm control --reload-rules &amp;&amp; sudo udevadm trigger</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-top">
+              <span data-i18n="inst.buildLinux">Build nativo (Debian/Ubuntu)</span>
+              <button type="button" class="copy-btn" data-copy="sudo apt-get install -y pkg-config libudev-dev libhidapi-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libxcb1-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libfontconfig1-dev libvulkan-dev libasound2-dev && cargo build --release">Copiar</button>
+            </div>
+            <pre><code>sudo apt-get install -y pkg-config libudev-dev libhidapi-dev \
+  libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev \
+  libxcb1-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev \
+  libfontconfig1-dev libvulkan-dev libasound2-dev
+cargo build --release &amp;&amp; ./target/release/openshark</code></pre>
+          </div>
+        </div>
+
+        <!-- Windows -->
+        <div class="tab-panel" id="panel-windows">
+          <div class="code-block">
+            <div class="code-top">
+              <span data-i18n="inst.winRel">Release portátil (x86_64) ou build via PowerShell</span>
+              <button type="button" class="copy-btn" data-copy="git clone https://github.com/Minez400/OpenShark.git; cd OpenShark; cargo build --release">Copiar</button>
+            </div>
+            <pre><code># Release pronta: baixe openshark-v*-windows-x86_64.zip e execute openshark.exe
+# Ou compile com Rust 1.85+ + MSVC Build Tools + Windows SDK:
+git clone https://github.com/Minez400/OpenShark.git
+cd OpenShark
+cargo build --release</code></pre>
+          </div>
+        </div>
+
+        <!-- CLI -->
+        <div class="tab-panel" id="panel-cli">
+          <div class="code-block">
+            <div class="code-top">
+              <span>openshark CLI</span>
+              <button type="button" class="copy-btn" data-copy="openshark status
+openshark probe
+openshark set-dpi --stage 2 --dpi 1600 --active 2
+openshark set-rate 1000
+openshark set-sensor --lod 1 --debounce 6 --motion-sync true
+openshark set-light --mode static --color 00A6FF --brightness 6
+openshark set-button forward shortcut:ctrl+c
+openshark profile export my-profile.json">Copiar</button>
+            </div>
+            <pre><code>openshark status
+openshark probe
+openshark set-dpi --stage 2 --dpi 1600 --active 2
+openshark set-rate 1000
+openshark set-sensor --lod 1 --debounce 6 --motion-sync true
+openshark set-light --mode static --color 00A6FF --brightness 6
+openshark set-button forward shortcut:ctrl+c
+openshark profile export my-profile.json</code></pre>
+          </div>
+        </div>
+
+        <div class="shortcuts">
+          <div class="shortcut"><span data-i18n="k.s">Aplicar alterações na flash</span><kbd>Ctrl+S</kbd></div>
+          <div class="shortcut"><span data-i18n="k.r">Reler hardware ao vivo</span><kbd>Ctrl+R</kbd></div>
+          <div class="shortcut"><span data-i18n="k.k">Seletor de periféricos</span><kbd>Ctrl+K</kbd></div>
+          <div class="shortcut"><span data-i18n="k.z">Desfazer / Refazer</span><kbd>Ctrl+Z / Y</kbd></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="wrap">
+      <p data-i18n="foot.disclaimer">
+        OpenShark é um projeto open-source independente, sem afiliação com Attack Shark, Ajazz, VXE, PixArt, Beken, CompX ou QMK/VIA. Comunica-se diretamente via USB HID e é fornecido "COMO ESTÁ" sob a Licença MIT — use por sua conta e risco.
+      </p>
+      <div class="footer-row">
+        <span>OpenShark · MIT License</span>
+        <div class="footer-links">
+          <a href="https://github.com/Minez400/OpenShark" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/Minez400/OpenShark/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="https://github.com/Minez400/OpenShark/blob/main/CLEAN_ROOM.md" target="_blank" rel="noopener noreferrer">Clean Room</a>
+          <a href="https://github.com/Minez400/OpenShark/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a>
+          <a href="https://github.com/Minez400/OpenShark/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== LIGHTBOX ==================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="lightbox-box">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lightboxCaption"></span>
+        <kbd>ESC</kbd>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
